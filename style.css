@@ -1,0 +1,120 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    color: #fff;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    touch-action: none;
+}
+
+#main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#game-container {
+    position: relative;
+    width: 300px;
+    height: 600px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    background: #000;
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    text-align: center;
+}
+
+.hidden { display: none !important; }
+.active { display: flex !important; }
+
+h1 { font-size: 2.5rem; color: #00f0ff; text-shadow: 0 0 10px #00f0ff; margin-bottom: 2rem; }
+h2 { color: #ff00de; text-shadow: 0 0 10px #ff00de; }
+
+.btn {
+    padding: 12px 30px;
+    margin: 8px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 200px;
+}
+.primary { background: #00f0ff; color: #000; font-weight: bold; }
+.secondary { background: transparent; border: 2px solid #fff; color: #fff; }
+
+/* HUD & 中断ボタン */
+#hud {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    pointer-events: none;
+}
+.hud-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.6);
+    padding: 5px 15px;
+    border-radius: 8px;
+    pointer-events: auto;
+}
+.btn-quit {
+    background: transparent;
+    border: 1px solid #ff4444;
+    color: #ff4444;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* ランキング */
+.ranking-cols { display: flex; width: 100%; justify-content: space-around; margin-bottom: 20px; }
+ul { list-style: none; padding: 0; font-size: 0.8rem; text-align: left; }
+li { margin-bottom: 8px; border-bottom: 1px solid #444; }
+
+/* 操作ボタン */
+#controls { display: flex; gap: 15px; align-items: center; }
+.ctrl-btn {
+    width: 60px; height: 60px; border-radius: 50%; border: 2px solid #444;
+    background: rgba(255,255,255,0.1); color: #fff; font-size: 1.5rem;
+    touch-action: manipulation;
+}
+.ctrl-col { display: flex; flex-direction: column; gap: 10px; }
+.action { border-color: #00f0ff; color: #00f0ff; }

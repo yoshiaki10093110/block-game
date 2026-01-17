@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Tetris Game - Full Edition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.sound.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="main-wrapper">
+        <div id="game-container">
+            <div id="ui-layer">
+                
+                <div id="title-screen" class="screen active">
+                    <h1>TETRIS<br>BLOCK</h1>
+                    <button id="start-btn" class="btn primary">スタート</button>
+                    <button id="rank-btn" class="btn secondary">ランキング</button>
+                </div>
+
+                <div id="ranking-screen" class="screen hidden">
+                    <h2>マイランキング</h2>
+                    <div class="ranking-cols">
+                        <div class="rank-col">
+                            <h3>週間ベスト</h3>
+                            <ul id="weekly-list"></ul>
+                        </div>
+                        <div class="rank-col">
+                            <h3>月間ベスト</h3>
+                            <ul id="monthly-list"></ul>
+                        </div>
+                    </div>
+                    <button id="back-btn" class="btn secondary">戻る</button>
+                </div>
+
+                <div id="gameover-screen" class="screen hidden">
+                    <h1>GAME OVER</h1>
+                    <p>Score: <span id="final-score">0</span></p>
+                    <button id="retry-btn" class="btn primary">もう一度</button>
+                    <button id="home-btn" class="btn secondary">タイトルへ</button>
+                </div>
+
+                <div id="hud" class="hidden">
+                    <div class="hud-content">
+                        <p>Score: <span id="current-score">0</span></p>
+                        <button id="quit-btn" class="btn-quit">中断</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="controls">
+            <button id="ctrl-left" class="ctrl-btn">◀</button>
+            <div class="ctrl-col">
+                <button id="ctrl-rotate" class="ctrl-btn action">↻</button>
+                <button id="ctrl-down" class="ctrl-btn">▼</button>
+            </div>
+            <button id="ctrl-right" class="ctrl-btn">▶</button>
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
